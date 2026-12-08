@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -7,6 +9,13 @@
 </head>
 <body>
     <div class="container">
+        <form action="{% url 'questions:home' %}" class="questions-form" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="submit" value='Submit'></input>
+        </form>
+
+
         {% block content %}{% endblock content %}
     </div>
 </body>

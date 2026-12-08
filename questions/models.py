@@ -6,16 +6,16 @@ from django.db import models
 #     def __str__(self):
 #         return self.name
 
+# class Product(models.Model):
+#     pass
 
-class Products(models.Model):
-    class Meta:
-        verbose_name = 'Product'
-        verbose_name_plural = 'Products'
 
+
+class Company(models.Model):
     company_name = models.CharField(null=True)
-    product_name = models.CharField()
+    # product_name = models.CharField()
     product_price = models.FloatField()
     release_date = models.DateField(auto_now=True)
 
     def __str__(self):
-        return self.product_name
+        return self.company_name

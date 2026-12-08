@@ -1,0 +1,9 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+    <form action="{% url 'questions:home' %}" class="questions-form" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value='Submit'></input>
+    </form>
+{% endblock content %}

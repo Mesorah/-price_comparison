@@ -4,6 +4,6 @@ from django.contrib import admin
 from . import models
 
 
-@admin.register(models.Products)
-class ProductsAdmin(admin.ModelAdmin):
+@admin.register(models.Company)
+class CompanyAdmin(admin.ModelAdmin):
     pass

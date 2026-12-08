@@ -14,8 +14,7 @@ def home(request):
 
     else:
         form = forms.QuestionsForms()
-        print('oi', form)
 
     return render(
-        request, 'global/base.html', {'title': 'Forms', 'form': form}
+        request, 'form.html', {'title': 'Forms', 'form': form}
     )

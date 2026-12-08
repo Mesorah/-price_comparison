@@ -1,0 +1,15 @@
+from django.shortcuts import render
+
+from . import forms
+
+
+def create_form_product(request):
+    if request.method == 'POST':
+        form = forms.ProductForm(request.POST)
+
+    else:
+        form = forms.ProductForm()
+
+    return render(request, 'create_form.html', context={
+        'title': 'Admin', 'form': form
+    })

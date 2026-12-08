@@ -7,6 +7,9 @@ def create_form_product(request):
     if request.method == 'POST':
         form = forms.ProductForm(request.POST)
 
+        if form.is_valid():
+            form.save()
+
     else:
         form = forms.ProductForm()
 

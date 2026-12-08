@@ -1,5 +1,9 @@
 from django import forms
 
+from questions import models
 
-class ProductForm(forms.Form):
-    product_name = forms.CharField()
+
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = models.Product
+        fields = ['product_name']

@@ -9,6 +9,7 @@ def home(request):
         form = forms.QuestionsForms(request.POST)
 
         if form.is_valid():
+            form.save()
             return HttpResponse('foi')
 
     else:

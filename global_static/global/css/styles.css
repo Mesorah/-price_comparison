@@ -237,6 +237,41 @@ table a:hover {
     background: #fff7ed;
 }
 
+.thanks {
+    padding: 20px 0 10px;
+    text-align: center;
+}
+
+.thanks-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #ffffff;
+    font-size: 56px;
+    font-weight: bold;
+}
+
+.thanks-title {
+    margin: 0 0 12px;
+    color: var(--blue);
+    font-size: 32px;
+}
+
+.thanks-text {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.thanks-note {
+    margin: 0;
+    color: #6b7280;
+}
+
 @media (max-width: 480px) {
     body {
         font-size: 17px;

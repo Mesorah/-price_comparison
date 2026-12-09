@@ -1,4 +1,4 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from staff.models import SessionQuestion
 
@@ -26,9 +26,10 @@ def home(request, token):
                     product_price=product_price[i]
                 )
 
+            return redirect('questions:thanks')
+
     else:
         form = forms.QuestionsForms()
-        print(products)
 
     return render(
         request, 'form.html', context={
@@ -36,3 +37,7 @@ def home(request, token):
             'products': products
         }
     )
+
+
+def thanks(request):
+    return render(request, 'thanks.html')

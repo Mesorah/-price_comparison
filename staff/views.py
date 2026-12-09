@@ -10,11 +10,14 @@ from .models import SessionQuestion
 def create_form_product(request):
     if request.method == 'POST':
         form = forms.ProductForm(request.POST)
+        product_name = request.POST.get('product_name')
 
         if form.is_valid():
             form.save()
 
-            messages.success(request, "Produto criado com sucesso!")
+            messages.success(
+                request, f'Produto "{product_name}" criado com sucesso!'
+            )
 
             return redirect('staff:create_form')
 

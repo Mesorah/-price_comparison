@@ -6,10 +6,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
+    <link rel="icon" type="image/png" href="{% static 'global/img/favicon.png' %}">
     <link rel="stylesheet" href="{% static 'global/css/styles.css' %}">
 </head>
 <body>
     <div class="container">
+        <header class="site-header">
+            <img class="site-logo" src="{% static 'global/img/logo.png' %}" alt="Logo do Supermercado Rodrigues">
+            <h1 class="site-name">SUPERMERCADO <span>RODRIGUES</span></h1>
+        </header>
+
         {% block content %}{% endblock content %}
 
         {% if messages %}

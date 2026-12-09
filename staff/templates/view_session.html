@@ -1,40 +1,39 @@
 {% extends "global/base.html" %}
 
 {% block content %}
+    <h1 class="page-title">{{ session_name }}</h1>
+
     <table>
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Nome da Sessão</th>
                 <th>Produtos</th>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>{{session_name}}</td>
-            </tr>
             {% for product in session %}
                 <tr>
                     <td>{{ product.id }}</td>
                     <td>{{ product }}</td>
                 </tr>
-                {% empty %}
+            {% empty %}
                 <tr>
-                    <td colspan="3">Nenhuma sessão cadastrada.</td>
+                    <td colspan="2">Nenhum produto nesta sessão.</td>
                 </tr>
             {% endfor %}
         </tbody>
         <tfoot>
             <tr>
-                <th>Link Da Sessão</th>
+                <th colspan="2">Link Da Sessão</th>
             </tr>
             <tr>
-                <td><a href="{% url "questions:home" uuid %}">link</a></td>
+                <td colspan="2"><a href="{% url 'questions:home' uuid %}">link</a></td>
             </tr>
         </tfoot>
     </table>
 
-    <a href="{% url "staff:create_session_question" %}">Adicionar sessão</a>
-    <a href="{% url "staff:list_all_sessions" %}">Ver sessões</a>
-
+    <div class="actions">
+        <a class="btn" href="{% url 'staff:create_session_question' %}">Adicionar sessão</a>
+        <a class="btn btn-secondary" href="{% url 'staff:list_all_sessions' %}">Ver sessões</a>
+    </div>
 {% endblock content %}

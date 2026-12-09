@@ -1,23 +1,26 @@
 {% extends "global/base.html" %}
 
 {% block content %}
-    <form action="{{ unique_url }}" class="questions-form" method="POST">
+    <h1 class="page-title">Tabela de preços</h1>
+
+    <form action="" class="questions-form" method="POST">
         {% csrf_token %}
 
         <div>
             <label for="id_company_name">Nome da empresa:</label>
-            <input id='id_company_name' name='company_name' type="text"></input>
+            <input id="id_company_name" name="company_name" type="text" placeholder="Digite o nome da sua empresa aqui..." required>
         </div>
-        
 
         {% for product in products %}
             <div>
-                <label for='id_price_{{ product.id }}'>{{ product.product_name }}:</label>
-
-                <input id='id_price_{{ product.id }}' name='product_price' type="number" step="0.01" min="0"></input>
+                <label for="id_price_{{ product.id }}">{{ product.product_name }}:</label>
+                <div class="price-field">
+                    <span>R$</span>
+                    <input id="id_price_{{ product.id }}" name="product_price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00">
+                </div>
             </div>
         {% endfor %}
 
-        <input type="submit" value='Submit'></input>
+        <input type="submit" value="Enviar">
     </form>
 {% endblock content %}

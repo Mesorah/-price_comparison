@@ -1,11 +1,15 @@
 {% extends "global/base.html" %}
 
 {% block content %}
+    <h1 class="page-title">Adicionar produto</h1>
 
     <form action="{% url 'staff:create_form' %}" class="create-form" method="POST">
         {% csrf_token %}
         {{ form.as_p }}
-        <input type="submit" value='Submit'></input>
+        <input type="submit" value="Salvar">
     </form>
 
+    <div class="actions">
+        <a class="btn btn-secondary" href="{% url 'staff:create_session_question' %}">Voltar</a>
+    </div>
 {% endblock content %}

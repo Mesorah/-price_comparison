@@ -70,7 +70,6 @@ def view_session(request, id):
     model = SessionQuestion.objects.filter(id=id)
     uuid = model.first().token
 
-
     return render(request, 'view_session.html', context={
         'title': 'Admin', 'session': products,
         'session_name': session, 'uuid': uuid

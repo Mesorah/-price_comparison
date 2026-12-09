@@ -14,10 +14,14 @@ def home(request, token):
 
         if form.is_valid():
             company_name = request.POST.get('company_name')
+
+            clean_name = company_name.strip().lower()
+            cleaned_name = clean_name.title()
+
             product_price = request.POST.getlist('product_price')
 
             company, _ = models.Company.objects.get_or_create(
-                company_name=company_name
+                company_name=cleaned_name
             )
 
             for i, product in enumerate(products):

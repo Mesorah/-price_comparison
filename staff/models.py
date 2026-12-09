@@ -1,3 +1,13 @@
 from django.db import models
 
-# Create your models here.
+from questions.models import Product
+
+
+class SessionQuestion(models.Model):
+    name = models.CharField()
+    products = models.ManyToManyField(
+        Product, related_name='session_products'
+    )
+
+    def __str__(self):
+        return self.name

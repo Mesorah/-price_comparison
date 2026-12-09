@@ -1,7 +1,10 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
+from questions.models import Product
+
 from . import forms
+from .models import SessionQuestion
 
 
 def create_form_product(request):
@@ -20,4 +23,22 @@ def create_form_product(request):
 
     return render(request, 'create_form.html', context={
         'title': 'Admin', 'form': form
+    })
+
+
+def create_session_question(request):
+    products = Product.objects.all()
+
+    if request.method == 'POST':
+        product_ids = request.POST.getlist('selected_products')
+        session_question_name = request.POST.get('session_name')
+
+        session_question, _ = SessionQuestion.objects.get_or_create(
+            name=session_question_name
+        )
+
+        session_question.products.add(*product_ids)
+
+    return render(request, 'session_question.html', context={
+        'title': 'Admin', 'products': products
     })

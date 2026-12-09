@@ -1,6 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
 from . import models
 
 
@@ -15,5 +14,5 @@ class Productdmin(admin.ModelAdmin):
 
 
 @admin.register(models.Companyproduct)
-class CompanyproductAdminin(admin.ModelAdmin):
+class CompanyproductAdmin(admin.ModelAdmin):
     pass

@@ -1,0 +1,43 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+
+    <form action="{% url 'staff:create_session_question' %}" class="create-session_question" method="POST">
+        {% csrf_token %}
+
+        <div>
+            <label for="id_session_name">Nome da Sessão:</label>
+            <input id='id_session_name' name='session_name' type="text"></input>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Selecionar</th>
+                <th>Nome</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>
+                    <input
+                        type="checkbox"
+                        name="selected_products"
+                        value="{{ product.id }}"
+                    />
+                    </td>
+                    <td>{{ product }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Nenhum item disponível.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <input type="submit" value='Submit'></input>
+    </form>
+
+{% endblock content %}

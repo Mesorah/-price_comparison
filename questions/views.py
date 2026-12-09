@@ -1,10 +1,15 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+
+from staff.models import SessionQuestion
 
 from . import forms, models
 
 
-def home(request):
-    products = models.Product.objects.all()
+def home(request, token):
+    session = get_object_or_404(SessionQuestion, token=token)
+    products = session.products.all()
+
+    # products = models.Product.objects.all()
 
     if request.method == 'POST':
         form = forms.QuestionsForms(request.POST)
@@ -25,6 +30,7 @@ def home(request):
 
     else:
         form = forms.QuestionsForms()
+        print(products)
 
     return render(
         request, 'form.html', context={

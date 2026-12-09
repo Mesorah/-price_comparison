@@ -39,9 +39,19 @@ def create_session_question(request):
 
         session_question.products.add(*product_ids)
 
+        unique_url = request.build_absolute_uri(
+            session_question.get_absolute_url()
+        )
+
+        print(unique_url)
+
         messages.success(request, 'Sessão criada com sucesso!')
 
-        return redirect('staff:create_session_question')
+        # return redirect('staff:create_session_question')
+        return render(request, 'session_question.html', context={
+            'title': 'Admin', 'products': products,
+            'unique_url': unique_url
+        })
 
     return render(request, 'session_question.html', context={
         'title': 'Admin', 'products': products
@@ -61,5 +71,6 @@ def view_session(request, id):
     products = session.products.all()
 
     return render(request, 'view_session.html', context={
-        'title': 'Admin', 'session': products
+        'title': 'Admin', 'session': products,
+        'session_name': session
     })

@@ -42,4 +42,8 @@
 
     <a href="{% url "staff:create_form" %}">Adicionar produto</a>
 
+    {% if unique_url %}
+        <a href="{{ unique_url }}">URL CRIADA</a>
+    {% endif %}
+
 {% endblock content %}

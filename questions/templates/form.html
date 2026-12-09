@@ -1,7 +1,7 @@
 {% extends "global/base.html" %}
 
 {% block content %}
-    <form action="{% url 'questions:home' %}" class="questions-form" method="POST">
+    <form action="{{ unique_url }}" class="questions-form" method="POST">
         {% csrf_token %}
 
         <div>

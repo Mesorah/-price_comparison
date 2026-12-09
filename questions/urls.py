@@ -5,5 +5,5 @@ from . import views
 app_name = 'questions'
 
 urlpatterns = [
-    path('', views.home, name='home')
+    path('s/<uuid:token>/', views.home, name='home')
 ]

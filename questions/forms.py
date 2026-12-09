@@ -1,9 +1,6 @@
 from django import forms
 
-from . import models
 
-
-class QuestionsForms(forms.ModelForm):
-    class Meta:
-        model = models.Company
-        fields = ['company_name']
+class QuestionsForms(forms.Form):
+    company_name = forms.CharField()
+    product_price = forms.DecimalField()

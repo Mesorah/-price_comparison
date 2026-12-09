@@ -8,21 +8,20 @@ def home(request):
 
     if request.method == 'POST':
         form = forms.QuestionsForms(request.POST)
-        print('############################', request.GET)
 
         if form.is_valid():
-            company_name = form.cleaned_data['company_name']
-            product_price = form.cleaned_data['product_price']
+            company_name = request.POST.get('company_name')
+            product_price = request.POST.getlist('product_price')
 
-            company = models.Company.objects.create(
-                company_name=company_name, product_price=product_price
+            company, _ = models.Company.objects.get_or_create(
+                company_name=company_name
             )
 
-            company.product_name.set(products)
-
-            form.save(commit=False)
-        else:
-            print('invalido', request.GET)
+            for i, product in enumerate(products):
+                models.Companyproduct.objects.create(
+                    company=company, product=product,
+                    product_price=product_price[i]
+                )
 
     else:
         form = forms.QuestionsForms()

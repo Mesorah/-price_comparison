@@ -12,3 +12,8 @@ class CompanyAdmin(admin.ModelAdmin):
 @admin.register(models.Product)
 class Productdmin(admin.ModelAdmin):
     pass
+
+
+@admin.register(models.Companyproduct)
+class CompanyproductAdminin(admin.ModelAdmin):
+    pass

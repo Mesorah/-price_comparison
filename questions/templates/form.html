@@ -5,16 +5,16 @@
         {% csrf_token %}
 
         <div>
-            <label for="company_name">Nome da empresa:</label>
-            <input id='company_name' name='company_name' type="text"></input>
+            <label for="id_company_name">Nome da empresa:</label>
+            <input id='id_company_name' name='company_name' type="text"></input>
         </div>
         
 
-        {% for product_name in products %}
+        {% for product in products %}
             <div>
-                <label id='product_name' name='product_name' for="product_name">{{ product_name }}:</label>
-    
-                <input id='product_price' name='product_price' type="number" step="0.01"></input>
+                <label for='id_price_{{ product.id }}'>{{ product.product_name }}:</label>
+
+                <input id='id_price_{{ product.id }}' name='product_price' type="number" step="0.01" min="0"></input>
             </div>
         {% endfor %}
 

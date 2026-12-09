@@ -7,27 +7,34 @@ class Product(models.Model):
         verbose_name_plural = 'Products'
 
     product_name = models.CharField()
-    product_price = models.FloatField()
 
     def __str__(self):
         return self.product_name
 
 
 class Company(models.Model):
-    company_name = models.CharField(null=True)
-
-    # product_name = models.ManyToManyField(
-    #     Product, null=True
-    # )
-    # product_price = models.ManyToManyField(
-    #         Product, null=True
-    # )
-
+    company_name = models.CharField()
 
     products = models.ManyToManyField(
-            Product, default=None
+            Product, related_name='companies',
+            through='CompanyProduct', blank=True
     )
     release_date = models.DateField(auto_now=True)
 
     def __str__(self):
         return self.company_name
+
+
+class Companyproduct(models.Model):
+    company = models.ForeignKey(
+        Company, on_delete=models.CASCADE, related_name='company_products'
+    )
+
+    product = models.ForeignKey(
+        Product, on_delete=models.CASCADE, related_name='product_companies'
+    )
+
+    product_price = models.DecimalField(max_digits=7, decimal_places=2)
+
+    def __str__(self):
+        return f'{self.company} - {self.product} - {self.company.release_date}'

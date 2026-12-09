@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
 
 from . import forms
 
@@ -9,6 +10,10 @@ def create_form_product(request):
 
         if form.is_valid():
             form.save()
+
+            messages.success(request, "Produto criado com sucesso!")
+
+            return redirect('staff:create_form')
 
     else:
         form = forms.ProductForm()

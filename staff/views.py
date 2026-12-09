@@ -43,11 +43,8 @@ def create_session_question(request):
             session_question.get_absolute_url()
         )
 
-        print(unique_url)
-
         messages.success(request, 'Sessão criada com sucesso!')
 
-        # return redirect('staff:create_session_question')
         return render(request, 'session_question.html', context={
             'title': 'Admin', 'products': products,
             'unique_url': unique_url
@@ -70,7 +67,11 @@ def view_session(request, id):
     session = get_object_or_404(SessionQuestion, id=id)
     products = session.products.all()
 
+    model = SessionQuestion.objects.filter(id=id)
+    uuid = model.first().token
+
+
     return render(request, 'view_session.html', context={
         'title': 'Admin', 'session': products,
-        'session_name': session
+        'session_name': session, 'uuid': uuid
     })

@@ -4,9 +4,9 @@
     <table>
         <thead>
             <tr>
-            <th>ID</th>
-            <th>Nome da Sessão</th>
-            <th>Produtos</th>
+                <th>ID</th>
+                <th>Nome da Sessão</th>
+                <th>Produtos</th>
             </tr>
         </thead>
         <tbody>
@@ -24,6 +24,14 @@
                 </tr>
             {% endfor %}
         </tbody>
+        <tfoot>
+            <tr>
+                <th>Link Da Sessão</th>
+            </tr>
+            <tr>
+                <td><a href="{% url "questions:home" uuid %}">link</a></td>
+            </tr>
+        </tfoot>
     </table>
 
     <a href="{% url "staff:create_session_question" %}">Adicionar sessão</a>

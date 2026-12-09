@@ -7,7 +7,7 @@ from questions.models import Product
 
 
 class SessionQuestion(models.Model):
-    token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    token = models.UUIDField(default=uuid.uuid4, editable=True, unique=True)
     name = models.CharField()
     products = models.ManyToManyField(
         Product, related_name='session_products'

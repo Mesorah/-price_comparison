@@ -9,8 +9,6 @@ def home(request, token):
     session = get_object_or_404(SessionQuestion, token=token)
     products = session.products.all()
 
-    # products = models.Product.objects.all()
-
     if request.method == 'POST':
         form = forms.QuestionsForms(request.POST)
 

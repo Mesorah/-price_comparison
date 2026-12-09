@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from questions.models import Product
 
@@ -39,6 +39,27 @@ def create_session_question(request):
 
         session_question.products.add(*product_ids)
 
+        messages.success(request, 'Sessão criada com sucesso!')
+
+        return redirect('staff:create_session_question')
+
     return render(request, 'session_question.html', context={
         'title': 'Admin', 'products': products
+    })
+
+
+def list_all_sessions(request):
+    sessions = SessionQuestion.objects.all()
+
+    return render(request, 'list_sessions.html', context={
+            'title': 'Admin', 'sessions': sessions
+    })
+
+
+def view_session(request, id):
+    session = get_object_or_404(SessionQuestion, id=id)
+    products = session.products.all()
+
+    return render(request, 'view_session.html', context={
+        'title': 'Admin', 'session': products
     })

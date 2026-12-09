@@ -1,0 +1,31 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+    <table>
+        <thead>
+            <tr>
+            <th>ID</th>
+            <th>Nome da Sessão</th>
+            <th>Produtos</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for session in sessions %}
+                <tr>
+                <td>{{ session.id }}</td>
+                <td>{{ session.name }}</td>
+                <td>
+                    <a href="{% url "staff:view_session" session.id %}">Ver sessão</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+            <td colspan="3">Nenhuma sessão cadastrada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url "staff:create_session_question" %}">Adicionar sessão</a>
+
+{% endblock content %}

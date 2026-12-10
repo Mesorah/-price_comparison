@@ -122,7 +122,7 @@ def delete_session(request, id):
 
 def dashboard(request):
     if request.method == 'POST':
-        product_name = request.POST.get('q')
+        product_name = request.POST.get('q').strip().lower()
         get_order_by = request.POST.get('order-by')
 
         product = Product.objects.filter(product_name=product_name).first()
@@ -131,7 +131,7 @@ def dashboard(request):
             products = Companyproduct.objects.filter(product_id=product.id)
 
         except AttributeError:
-            messages.error(request, 'Não foi possível achar esse produto')
+            messages.error(request, f'O produto "{product_name}" não existe')
 
             return redirect('staff:dashboard')
 

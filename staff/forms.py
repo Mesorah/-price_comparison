@@ -16,4 +16,4 @@ class ProductForm(forms.ModelForm):
     def clean_product_name(self):
         product_name = self.cleaned_data.get('product_name', '')
 
-        return product_name.strip().lower().title()
+        return product_name.strip().lower()

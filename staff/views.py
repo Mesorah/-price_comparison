@@ -75,5 +75,32 @@ def view_session(request, id):
 
     return render(request, 'view_session.html', context={
         'title': 'Admin', 'session': products,
-        'session_name': session, 'uuid': uuid
+        'session_name': session, 'uuid': uuid,
+        'id': id
+    })
+
+
+def edit_session(request, id):
+    session = get_object_or_404(SessionQuestion, id=id)
+    session_products = session.products.all()
+
+    products = Product.objects.all()
+
+    if request.method == 'POST':
+        selected_products_ids = request.POST.getlist('selected_products')
+        selected_products_ids_int = [int(i) for i in selected_products_ids]
+
+        for product in products:
+            if product.id not in selected_products_ids_int:
+                session.products.remove(product)
+
+            else:
+                session.products.add(product.id)
+
+        messages.success(request, 'Sessão alterada com sucesso!')
+        return redirect('staff:list_all_sessions')
+
+    return render(request, 'edit_session.html', context={
+        'products': products, 'id': id,
+        'session_products': session_products
     })

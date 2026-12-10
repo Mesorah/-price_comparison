@@ -10,6 +10,7 @@ urlpatterns = [
         'create/', views.create_session_question,
         name='create_session_question'
     ),
+    path('edit/<int:id>/', views.edit_session, name='edit_session'),
     path('form/', views.create_form_product, name='create_form'),
     path('session/<int:id>/', views.view_session, name='view_session'),
 ]

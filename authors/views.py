@@ -10,9 +10,6 @@ def login_view(request):
         username = request.POST['username']
         password = request.POST['password']
 
-        print(form)
-        print(username)
-
         user = authenticate(
             request, username=username, password=password
         )

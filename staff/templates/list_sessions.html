@@ -18,12 +18,12 @@
                     <td>{{ session.id }}</td>
                     <td>{{ session.name }}</td>
                     <td>
-                        <a href="{% url 'staff:view_session' session.id %}">Ver sessão</a>
+                        <a class="btn" href="{% url 'staff:view_session' session.id %}">Ver sessão</a>
                     </td>
                     <td>
                         <form action="{% url "staff:delete_session" session.id %}" method="POST">
                             {% csrf_token %}
-                            <button class="logout-btn" type="submit">Deletar Sessão</button>
+                            <button class="btn logout-btn" type="submit">Deletar Sessão</button>
                         </form>
                     </td>
                 </tr>

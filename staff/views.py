@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from questions.models import Product
@@ -7,6 +8,7 @@ from . import forms
 from .models import SessionQuestion
 
 
+@login_required(redirect_field_name="staff:login")
 def create_form_product(request):
     if request.method == 'POST':
         form = forms.ProductForm(request.POST)
@@ -29,6 +31,7 @@ def create_form_product(request):
     })
 
 
+@login_required(redirect_field_name="staff:login")
 def create_session_question(request):
     products = Product.objects.all()
 
@@ -58,6 +61,7 @@ def create_session_question(request):
     })
 
 
+@login_required(redirect_field_name="staff:login")
 def list_all_sessions(request):
     sessions = SessionQuestion.objects.all()
 
@@ -66,6 +70,7 @@ def list_all_sessions(request):
     })
 
 
+@login_required(redirect_field_name="staff:login")
 def view_session(request, id):
     session = get_object_or_404(SessionQuestion, id=id)
     products = session.products.all()
@@ -80,6 +85,7 @@ def view_session(request, id):
     })
 
 
+@login_required(redirect_field_name="staff:login")
 def edit_session(request, id):
     session = get_object_or_404(SessionQuestion, id=id)
     session_products = session.products.all()
@@ -106,6 +112,7 @@ def edit_session(request, id):
     })
 
 
+@login_required(redirect_field_name="authors:login")
 def delete_session(request, id):
     session = SessionQuestion.objects.filter(id=id)
     session.delete()

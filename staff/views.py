@@ -94,14 +94,8 @@ def edit_session(request, id):
 
     if request.method == 'POST':
         selected_products_ids = request.POST.getlist('selected_products')
-        selected_products_ids_int = [int(i) for i in selected_products_ids]
 
-        for product in products:
-            if product.id not in selected_products_ids_int:
-                session.products.remove(product)
-
-            else:
-                session.products.add(product.id)
+        session.products.set(selected_products_ids)
 
         messages.success(request, 'Sessão alterada com sucesso!')
         return redirect('staff:list_all_sessions')

@@ -1,0 +1,43 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+    <h1 class="page-title">Sessões</h1>
+
+    <form action="{% url "staff:dashboard" %}" method="post">
+        {% csrf_token %}
+        <label for="site-search">Pesquise o produto:</label>
+        <input type="search" id="site-search" name="q"/>
+
+        <button>Pesquise o produto</button>
+
+        <label for="order_by">Ordernar por ordem crescente:</label>
+        <input type="checkbox" name="order-by" id="order-search" checked>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Pesquise o nome do produto</th>
+                <th>Empresa</th>
+                <th>Preço</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.product }}</td>
+                    <td>{{ product.company }}</td>
+                    <td>{{ product.product_price }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">Nenhuma sessão cadastrada.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a class="btn" href="{% url 'staff:create_session_question' %}">Adicionar sessão</a>
+    </div>
+{% endblock content %}

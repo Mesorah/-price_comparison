@@ -1,8 +1,12 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import (
+    get_object_or_404,
+    redirect,
+    render,
+)
 
-from questions.models import Product
+from questions.models import Companyproduct, Product
 
 from . import forms
 from .models import SessionQuestion
@@ -114,3 +118,28 @@ def delete_session(request, id):
     messages.success(request, 'Sessão deletada com sucesso!')
 
     return redirect('staff:list_all_sessions')
+
+
+def dashboard(request):
+    if request.method == 'POST':
+        product_name = request.POST.get('q')
+        get_order_by = request.POST.get('order-by')
+
+        product = Product.objects.filter(product_name=product_name).first()
+
+        try:
+            products = Companyproduct.objects.filter(product_id=product.id)
+
+        except AttributeError:
+            messages.error(request, 'Não foi possível achar esse produto')
+
+            return redirect('staff:dashboard')
+
+        if not get_order_by:
+            products = products.order_by('-product_price')
+
+        return render(request, 'dashboard.html', context={
+            'products': products
+        })
+
+    return render(request, 'dashboard.html')

@@ -31,7 +31,8 @@ DEBUG = False
 
 ALLOWED_HOSTS = os.environ.get(
     'ALLOWED_HOSTS',
-    'localhost,127.0.0.1'
+    'localhost,127.0.0.1',
+    "price-comparison-sog9.onrender.com",
 ).split(',')
 
 
@@ -141,10 +142,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 LOGIN_URL = '/authors/login'
 
 CSRF_TRUSTED_ORIGINS = [
-    origin for origin in os.environ.get(
-        'CSRF_TRUSTED_ORIGINS', ''
-    ).split(',')
-    if origin
+    "https://price-comparison-sog9.onrender.com",
 ]
 
 # Default primary key field type

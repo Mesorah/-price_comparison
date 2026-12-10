@@ -104,3 +104,12 @@ def edit_session(request, id):
         'products': products, 'id': id,
         'session_products': session_products
     })
+
+
+def delete_session(request, id):
+    session = SessionQuestion.objects.filter(id=id)
+    session.delete()
+
+    messages.success(request, 'Sessão deletada com sucesso!')
+
+    return redirect('staff:list_all_sessions')

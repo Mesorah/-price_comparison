@@ -3,40 +3,39 @@
 {% block content %}
     <h1 class="page-title">Sessões</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome da Sessão</th>
-                <th>Produtos</th>
-                <th>Deletar</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for session in sessions %}
+    <div class="table-wrap">
+        <table class="table-stack">
+            <thead>
                 <tr>
-                    <td>{{ session.id }}</td>
-                    <td>{{ session.name }}</td>
-                    <td>
-                        <a class="btn" href="{% url 'staff:view_session' session.id %}">Ver sessão</a>
-                    </td>
-                    <td>
-                        <a class="btn btn-secondary" href="{% url 'staff:list_purchased_product' session.id %}">Ver produtos comprados</a>
-                    </td>
-                    <td>
-                        <form action="{% url "staff:delete_session" session.id %}" method="POST">
-                            {% csrf_token %}
-                            <button class="btn logout-btn" type="submit">Deletar Sessão</button>
-                        </form>
-                    </td>
+                    <th>ID</th>
+                    <th>Nome da Sessão</th>
+                    <th>Ações</th>
                 </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="3">Nenhuma sessão cadastrada.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for session in sessions %}
+                    <tr>
+                        <td data-label="ID">{{ session.id }}</td>
+                        <td data-label="Sessão">{{ session.name }}</td>
+                        <td data-label="Ações">
+                            <div class="cell-actions">
+                                <a class="btn btn-small" href="{% url 'staff:view_session' session.id %}">Ver sessão</a>
+                                <a class="btn btn-small btn-secondary" href="{% url 'staff:list_purchased_product' session.id %}">Produtos comprados</a>
+                                <form action="{% url "staff:delete_session" session.id %}" method="POST" onsubmit="return confirm('Tem certeza que deseja deletar esta sessão?');">
+                                    {% csrf_token %}
+                                    <button class="btn btn-small btn-danger" type="submit">Deletar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr class="empty-row">
+                        <td colspan="3">Nenhuma sessão cadastrada.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
     <div class="actions">
         <a class="btn" href="{% url 'staff:create_session_question' %}">Adicionar sessão</a>

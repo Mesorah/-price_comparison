@@ -3,47 +3,50 @@
 {% block content %}
     <h1 class="page-title">Nova sessão</h1>
 
-    <form action="{% url 'staff:create_session_question' %}" class="create-session_question" method="POST">
+    <form action="{% url 'staff:create_session_question' %}" class="create-session" method="POST">
         {% csrf_token %}
 
         <div>
             <label for="id_session_name">Nome da Sessão:</label>
-            <input id="id_session_name" name="session_name" type="text" placeholder="Digite o nome da sessão aqui...">
+            <input id="id_session_name" name="session_name" type="text" placeholder="Digite o nome da sessão aqui..." required>
         </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Selecionar</th>
-                    <th>Nome</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for product in products %}
+        <div class="table-wrap">
+            <table>
+                <thead>
                     <tr>
-                        <td>
-                            <input type="checkbox" name="selected_products" value="{{ product.id }}">
-                        </td>
-                        <td>{{ product }}</td>
+                        <th>Selecionar</th>
+                        <th>Nome</th>
                     </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="3">Nenhum item disponível.</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="selected_products" value="{{ product.id }}" id="product_{{ product.id }}">
+                            </td>
+                            <td><label class="check-label" for="product_{{ product.id }}">{{ product }}</label></td>
+                        </tr>
+                    {% empty %}
+                        <tr class="empty-row">
+                            <td colspan="2">Nenhum item disponível.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
         <div class="actions">
             <input type="submit" value="Criar sessão">
             <a class="btn btn-secondary" href="{% url 'staff:create_form' %}">Adicionar produto</a>
-            <a class="btn" href="{% url "staff:list_all_sessions" %}">Ver todas as sessões</a>
+            <a class="btn btn-secondary" href="{% url "staff:list_all_sessions" %}">Ver sessões</a>
         </div>
     </form>
 
     {% if unique_url %}
         <div class="link-box">
-            <a href="{{ unique_url }}">Ver Link</a>
+            <p>Link para enviar às empresas:</p>
+            <a href="{{ unique_url }}">{{ unique_url }}</a>
         </div>
     {% endif %}
 {% endblock content %}

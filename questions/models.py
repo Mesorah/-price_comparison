@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 
 class Product(models.Model):
@@ -6,7 +7,7 @@ class Product(models.Model):
         verbose_name = 'Product'
         verbose_name_plural = 'Products'
 
-    product_name = models.CharField()
+    product_name = models.CharField(null=True, blank=True)
 
     def __str__(self):
         return self.product_name
@@ -19,7 +20,7 @@ class Company(models.Model):
             Product, related_name='companies',
             through='CompanyProduct', blank=True
     )
-    release_date = models.DateField(auto_now=True)
+    release_date = models.DateField(default=timezone.now)
 
     def __str__(self):
         return self.company_name

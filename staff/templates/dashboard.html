@@ -1,43 +1,55 @@
 {% extends "global/base.html" %}
 
 {% block content %}
-    <h1 class="page-title">Sessões</h1>
+    <h1 class="page-title">Preços dos produtos</h1>
 
-    <form action="{% url "staff:dashboard" %}" method="post">
+    <form class="search-form" action="{% url "staff:dashboard" %}" method="post">
         {% csrf_token %}
-        <label for="site-search">Pesquise o produto:</label>
-        <input type="search" id="site-search" name="q"/>
 
-        <button>Pesquise o produto</button>
+        <div>
+            <label for="site-search">Pesquise o produto:</label>
+            <input type="search" id="site-search" name="q" placeholder="Digite o nome do produto...">
+        </div>
 
-        <label for="order_by">Ordernar por ordem crescente:</label>
-        <input type="checkbox" name="order-by" id="order-search" checked>
+        <div class="search-options">
+            <label class="check-label" for="order-search">
+                <input type="checkbox" name="order-by" id="order-search" checked>
+                Ordem crescente
+            </label>
+        </div>
+
+        <button class="btn" type="submit">Pesquisar</button>
     </form>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Pesquise o nome do produto</th>
-                <th>Empresa</th>
-                <th>Preço</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for product in products %}
+    <div class="table-wrap">
+        <table class="table-stack">
+            <thead>
                 <tr>
-                    <td>{{ product.product }}</td>
-                    <td>{{ product.company }}</td>
-                    <td>{{ product.product_price }}</td>
+                    <th>Produto</th>
+                    <th>Empresa</th>
+                    <th>Preço</th>
+                    <th>Data</th>
                 </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="3">Esse produto não está em nenhuma sessão cadastrada.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td data-label="Produto">{{ product.product }}</td>
+                        <td data-label="Empresa">{{ product.company }}</td>
+                        <td data-label="Preço">{{ product.product_price }}</td>
+                        <td data-label="Data">{{ product.company.release_date }}</td>
+                    </tr>
+                {% empty %}
+                    <tr class="empty-row">
+                        <td colspan="4">Esse produto não está em nenhuma sessão cadastrada.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
     <div class="actions">
         <a class="btn" href="{% url 'staff:create_session_question' %}">Adicionar sessão</a>
+        <a class="btn btn-secondary" href="{% url 'staff:list_all_sessions' %}">Ver sessões</a>
     </div>
 {% endblock content %}

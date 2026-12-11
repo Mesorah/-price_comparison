@@ -16,11 +16,11 @@
                 <label for="id_price_{{ product.id }}">{{ product.product_name }}:</label>
                 <div class="price-field">
                     <span>R$</span>
-                    <input id="id_price_{{ product.id }}" name="product_price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00">
+                    <input id="id_price_{{ product.id }}" name="product_price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Se não tiver esse produto, deixe em branco.">
                 </div>
             </div>
         {% endfor %}
 
-        <input type="submit" value="Enviar">
+        <input type="submit" value="Enviar preços">
     </form>
 {% endblock content %}

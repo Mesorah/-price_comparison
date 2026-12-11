@@ -3,40 +3,42 @@
 {% block content %}
     <h1 class="page-title">Editar sessão</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Selecionar</th>
-                <th>Nome</th>
-            </tr>
-        </thead>
-        <tbody>
-            <form action="{% url 'staff:edit_session' id %}" class="create-form" method="POST">
-                {% csrf_token %}
-                {% for product in products %}
-                    <tr>
-                        <td>
-                            {% if product in session_products %}
-                                <input type="checkbox" name="selected_products" checked value="{{ product.id }}">
-                            
-                            {% else %}
-                                <input type="checkbox" name="selected_products" value="{{ product.id }}">
-                            {% endif %}
-                        </td>
-                        <td>{{ product }}</td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="3">Nenhum item disponível.</td>
-                    </tr>
-                {% endfor %}
-                <input type="submit" value="Salvar">
-            </form>
-        </tbody>
-    </table>
+    <form action="{% url 'staff:edit_session' id %}" class="create-form" method="POST">
+        {% csrf_token %}
 
-    <div class="actions">
-        <a class="btn" href="{% url 'staff:create_session_question' %}">Adicionar sessão</a>
-        <a class="btn btn-secondary" href="{% url 'staff:list_all_sessions' %}">Ver sessões</a>
-    </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Selecionar</th>
+                        <th>Nome</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>
+                                {% if product in session_products %}
+                                    <input type="checkbox" name="selected_products" checked value="{{ product.id }}" id="product_{{ product.id }}">
+                                {% else %}
+                                    <input type="checkbox" name="selected_products" value="{{ product.id }}" id="product_{{ product.id }}">
+                                {% endif %}
+                            </td>
+                            <td><label class="check-label" for="product_{{ product.id }}">{{ product }}</label></td>
+                        </tr>
+                    {% empty %}
+                        <tr class="empty-row">
+                            <td colspan="2">Nenhum item disponível.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="actions">
+            <input type="submit" value="Salvar alterações">
+            <a class="btn btn-secondary" href="{% url 'staff:list_all_sessions' %}">Ver sessões</a>
+            <a class="btn btn-secondary" href="{% url 'staff:create_session_question' %}">Adicionar sessão</a>
+        </div>
+    </form>
 {% endblock content %}

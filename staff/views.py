@@ -9,7 +9,7 @@ from django.shortcuts import (
 from questions.models import Companyproduct, Product
 
 from . import forms
-from .models import SessionQuestion
+from .models import PurchasedProduct, SessionQuestion
 
 
 @login_required(redirect_field_name="staff:login")
@@ -139,7 +139,69 @@ def dashboard(request):
             products = products.order_by('-product_price')
 
         return render(request, 'dashboard.html', context={
-            'products': products
+            'products': products, 'post': True
         })
 
-    return render(request, 'dashboard.html')
+    else:
+        all_products = Companyproduct.objects.all().order_by(
+            '-company__release_date'
+        )
+
+        return render(request, 'dashboard.html', context={
+            'products': all_products
+        })
+
+
+def purchased_products(request, id):
+    session = get_object_or_404(SessionQuestion, id=id)
+    session_products = session.products.all()
+
+    products = Companyproduct.objects.filter(
+        product__in=session_products
+    )
+
+    purchased_products = PurchasedProduct.objects.filter(
+        session=session
+    ).values_list('company_product_id', flat=True)
+
+    return render(request, 'purchased_products.html', context={
+        'session': session_products, 'products': products,
+        'id': id, 'purchased_products': purchased_products
+    })
+
+
+def save_purchased_products(request, id):
+    if request.method == 'POST':
+        session = get_object_or_404(SessionQuestion, id=id)
+        selected_products_ids = request.POST.getlist('selected_products')
+
+        PurchasedProduct.objects.filter(
+            session=session
+        ).exclude(
+            company_product_id__in=selected_products_ids
+        ).delete()
+
+        for product_id in selected_products_ids:
+            company_product = get_object_or_404(
+                Companyproduct, id=product_id,
+                product__in=session.products.all()
+            )
+
+            PurchasedProduct.objects.get_or_create(
+                session=session, company_product=company_product
+            )
+
+        messages.success(request, 'Salvo com sucesso!')
+
+        return redirect('staff:list_all_sessions')
+
+    return redirect('staff:purchased_products', id=id)
+
+
+def list_purchased_product(request, id):
+    purchased_products = PurchasedProduct.objects.filter(session__id=id)
+
+    return render(request, 'list_purchased_product.html', context={
+        'purchased_products': purchased_products,
+        'id': id
+    })

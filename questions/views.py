@@ -25,10 +25,14 @@ def home(request, token):
             )
 
             for i, product in enumerate(products):
-                models.Companyproduct.objects.create(
-                    company=company, product=product,
-                    product_price=product_price[i]
-                )
+                if product_price[i] != '':
+                    models.Companyproduct.objects.create(
+                        company=company, product=product,
+                        product_price=product_price[i]
+                    )
+
+                # else:
+                    # Adiciona a opção que não tem disponível
 
             return redirect('questions:thanks')
 

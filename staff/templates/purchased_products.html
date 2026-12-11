@@ -1,0 +1,55 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+    <h1 class="page-title">Marcar produtos comprados</h1>
+
+    <form action="{% url "staff:save_purchased_products" id %}" method="POST">
+        {% csrf_token %}
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Empresa</th>
+                        <th>Preço</th>
+                        <th>Data</th>
+                        <th>Comprado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session_product in session %}
+                        {% for product in products %}
+                            {% if session_product == product.product %}
+                                <tr>
+                                    <td>{{ session_product.product_name }}</td>
+                                    <td>{{ product.company }}</td>
+                                    <td>{{ product.product_price }}</td>
+                                    <td>{{ product.company.release_date }}</td>
+                                    <td>
+                                        <input
+                                            type="checkbox"
+                                            name="selected_products"
+                                            value="{{ product.id }}"
+                                            {% if product.id in purchased_products %}checked{% endif %}
+                                        >
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        {% endfor %}
+                    {% empty %}
+                        <tr class="empty-row">
+                            <td colspan="5">Nenhum item disponível.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="actions">
+            <input type="submit" value="Salvar produtos comprados">
+            <a class="btn btn-secondary" href="{% url "staff:list_purchased_product" id %}">Ver produtos comprados</a>
+            <a class="btn btn-secondary" href="{% url "staff:list_all_sessions" %}">Ver sessões</a>
+        </div>
+    </form>
+{% endblock content %}

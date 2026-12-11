@@ -139,7 +139,14 @@ def dashboard(request):
             products = products.order_by('-product_price')
 
         return render(request, 'dashboard.html', context={
-            'products': products
+            'products': products, 'post': True
         })
 
-    return render(request, 'dashboard.html')
+    else:
+        all_products = Companyproduct.objects.all().order_by(
+            '-company__release_date'
+        )
+
+        return render(request, 'dashboard.html', context={
+            'products': all_products
+        })

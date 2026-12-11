@@ -20,6 +20,7 @@
                 <th>Pesquise o nome do produto</th>
                 <th>Empresa</th>
                 <th>Preço</th>
+                <th>Data</th>
             </tr>
         </thead>
         <tbody>
@@ -28,6 +29,7 @@
                     <td>{{ product.product }}</td>
                     <td>{{ product.company }}</td>
                     <td>{{ product.product_price }}</td>
+                    <td>{{ product.company.release_date }}</td>
                 </tr>
             {% empty %}
                 <tr>

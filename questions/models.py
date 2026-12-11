@@ -6,7 +6,7 @@ class Product(models.Model):
         verbose_name = 'Product'
         verbose_name_plural = 'Products'
 
-    product_name = models.CharField()
+    product_name = models.CharField(null=True, blank=True)
 
     def __str__(self):
         return self.product_name

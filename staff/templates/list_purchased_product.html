@@ -1,0 +1,35 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+    <h1 class="page-title">Sessões de produtos comprados</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome da Sessão</th>
+                <th>Produtos</th>
+                <th>Deletar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for purchased_product in purchased_products %}
+                <tr>
+                    <td>{{ purchased_product.id }}</td>
+                    <td>{{ purchased_product.company_product.product }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">Nenhuma sessão cadastrada.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <form action="{% url "staff:purchased_products" id %}" method="POST">
+            {% csrf_token %}
+            <button class="btn" type="submit">Editar produtos comprados</button>
+        </form>
+    </div>
+{% endblock content %}

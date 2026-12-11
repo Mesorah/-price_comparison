@@ -21,6 +21,9 @@
                         <a class="btn" href="{% url 'staff:view_session' session.id %}">Ver sessão</a>
                     </td>
                     <td>
+                        <a class="btn btn-secondary" href="{% url 'staff:list_purchased_product' session.id %}">Ver produtos comprados</a>
+                    </td>
+                    <td>
                         <form action="{% url "staff:delete_session" session.id %}" method="POST">
                             {% csrf_token %}
                             <button class="btn logout-btn" type="submit">Deletar Sessão</button>

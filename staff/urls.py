@@ -14,5 +14,17 @@ urlpatterns = [
     path('delete/<int:id>/', views.delete_session, name='delete_session'),
     path('form/', views.create_form_product, name='create_form'),
     path('session/<int:id>/', views.view_session, name='view_session'),
+    path(
+        'products/<int:id>/', views.purchased_products,
+        name='purchased_products'
+    ),
+    path(
+        'products/<int:id>/save/', views.save_purchased_products,
+        name='save_purchased_products'
+    ),
+    path(
+        'products/purchased/<int:id>/', views.list_purchased_product,
+        name='list_purchased_product'
+    ),
     path('dashboard/', views.dashboard, name='dashboard')
 ]
